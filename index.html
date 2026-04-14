@@ -1,0 +1,341 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#00ff88;--green2:#00cc66;--green3:#009944;--dark:#0a0f0a;--dark2:#0d1a0d;
+  --dark3:#111a11;--border:#1a3a1a;--text:#b0ffb0;--dim:#4a8a4a;--mono:'Share Tech Mono',monospace;
+  --title:'Orbitron',monospace;
+}
+body{background:var(--dark);color:var(--text);font-family:var(--mono);font-size:13px;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px}
+
+/* SCANLINE */
+.scanline{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,100,0.015) 2px,rgba(0,255,100,0.015) 4px);z-index:999}
+
+/* HEADER */
+.header{border:1px solid var(--green3);padding:24px;margin-bottom:24px;position:relative;background:linear-gradient(135deg,#0a150a 0%,#0d200d 100%)}
+.header::before{content:'';position:absolute;top:4px;left:4px;right:4px;bottom:4px;border:1px solid var(--border);pointer-events:none}
+.header-top{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.avatar{width:56px;height:56px;border:2px solid var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--title);font-size:16px;color:var(--green);background:#0a1a0a;flex-shrink:0}
+.name{font-family:var(--title);font-size:22px;color:var(--green);letter-spacing:2px;text-shadow:0 0 20px rgba(0,255,136,0.4)}
+.role{font-size:12px;color:var(--dim);margin-top:4px;letter-spacing:1px}
+.prompt{color:var(--green3);font-size:12px;margin-bottom:6px}
+.bio{color:var(--text);font-size:13px;max-width:640px;line-height:1.8}
+.status-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.badge{background:#0a1a0a;border:1px solid var(--green3);color:var(--green);padding:3px 10px;font-size:11px;letter-spacing:1px}
+.badge.active{border-color:var(--green);color:var(--green);background:#001a08}
+.contact-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px}
+.contact-row a{color:var(--dim);font-size:11px;text-decoration:none;letter-spacing:1px}
+.contact-row a:hover{color:var(--green)}
+
+/* SECTION */
+.section{margin-bottom:24px}
+.sec-title{font-family:var(--title);font-size:12px;letter-spacing:3px;color:var(--green3);border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.sec-title::before{content:'>';color:var(--green)}
+
+/* SKILLS GRID */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.skill-cat{background:var(--dark2);border:1px solid var(--border);padding:14px}
+.skill-cat-title{color:var(--green);font-size:11px;letter-spacing:2px;margin-bottom:10px}
+.skill-item{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.skill-label{font-size:12px;color:var(--text);min-width:90px}
+.bar-bg{flex:1;height:4px;background:#1a2a1a;position:relative}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--green3),var(--green));position:relative}
+.bar-fill::after{content:'';position:absolute;right:0;top:-3px;width:1px;height:10px;background:var(--green);box-shadow:0 0 6px var(--green)}
+
+/* PROJECTS */
+.project-card{background:var(--dark2);border:1px solid var(--border);padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.project-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--green),var(--green3))}
+.project-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;flex-wrap:wrap;gap:8px}
+.project-name{font-family:var(--title);font-size:13px;color:var(--green);letter-spacing:1px}
+.project-tag{font-size:10px;border:1px solid var(--green3);color:var(--green3);padding:2px 8px;letter-spacing:1px}
+.project-desc{font-size:12px;color:var(--text);line-height:1.7;margin-bottom:10px}
+.tech-pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:#0d1a0d;border:1px solid #1a3a1a;color:var(--dim);font-size:10px;padding:2px 8px;letter-spacing:1px}
+
+/* CTF */
+.ctf-card{background:var(--dark2);border:1px solid var(--border);padding:14px;margin-bottom:10px}
+.ctf-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.ctf-name{color:var(--green);font-family:var(--title);font-size:12px;letter-spacing:1px}
+.ctf-status{font-size:10px;padding:2px 10px;letter-spacing:1px}
+.status-done{border:1px solid var(--green);color:var(--green);background:#001a08}
+.status-prog{border:1px solid #aaaa00;color:#cccc00;background:#1a1a00}
+.ctf-details{font-size:12px;color:var(--dim);line-height:1.7}
+
+/* CERTS */
+.cert-card{background:var(--dark2);border:1px solid var(--border);padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.cert-info .cert-name{color:var(--green);font-size:13px;font-family:var(--title);letter-spacing:1px;margin-bottom:4px;font-size:12px}
+.cert-info .cert-org{color:var(--dim);font-size:11px}
+.cert-date{font-size:11px;color:var(--dim);text-align:right}
+.cert-date .done{color:var(--green);font-size:10px;border:1px solid var(--green3);padding:2px 8px}
+.cert-date .pending{color:#aaaa00;font-size:10px;border:1px solid #666600;padding:2px 8px}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.contact-item{background:var(--dark2);border:1px solid var(--border);padding:14px;display:flex;align-items:center;gap:12px}
+.contact-icon{width:32px;height:32px;border:1px solid var(--green3);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;background:#001a08}
+.contact-label{font-size:10px;color:var(--dim);letter-spacing:1px;margin-bottom:2px}
+.contact-value{font-size:12px;color:var(--text)}
+
+/* FOOTER */
+.footer{text-align:center;font-size:11px;color:var(--dim);padding:16px 0;border-top:1px solid var(--border);margin-top:16px;letter-spacing:2px}
+
+/* CURSOR BLINK */
+.cursor{display:inline-block;width:8px;height:13px;background:var(--green);animation:blink 1s step-end infinite;vertical-align:middle}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* NAV */
+.nav{display:flex;flex-wrap:wrap;gap:0;margin-bottom:24px;border:1px solid var(--border)}
+.nav a{color:var(--dim);text-decoration:none;font-size:11px;letter-spacing:2px;padding:8px 14px;border-right:1px solid var(--border);transition:all 0.2s}
+.nav a:hover{color:var(--green);background:#001a08}
+.nav a:last-child{border-right:none}
+</style>
+
+<div class="scanline"></div>
+<div class="wrap">
+
+<nav class="nav">
+  <a href="#about">ABOUT</a>
+  <a href="#skills">SKILLS</a>
+  <a href="#projects">PROJECTS</a>
+  <a href="#ctf">CTF</a>
+  <a href="#certs">CERTS</a>
+  <a href="#contact">CONTACT</a>
+</nav>
+
+<!-- HEADER -->
+<div class="header" id="about">
+  <div class="header-top">
+    <div class="avatar">IC</div>
+    <div>
+      <div class="name">ILKE CABRAL<span class="cursor"></span></div>
+      <div class="role">M1 CYBERSECURITY · EPITA PARIS · OFFENSIVE &amp; DEFENSIVE</div>
+    </div>
+  </div>
+  <div class="prompt">root@buzzlab:~$ cat about.txt</div>
+  <div class="bio">
+    M1 Cybersecurity student at EPITA Paris. I build and break things in my home lab — BuzzLab — running Proxmox VE, pfSense, Suricata IDS, and Wazuh SIEM. TryHackMe Jr Penetration Tester path completed (30h+). Dual-native in Portuguese &amp; English, intermediate French (B1). Seeking a CTF or cybersecurity internship.
+  </div>
+  <div class="status-bar">
+    <span class="badge active">◉ AVAILABLE FOR INTERNSHIP</span>
+    <span class="badge">EPITA — M1 CYBERSECURITY</span>
+    <span class="badge">PARIS, FRANCE</span>
+  </div>
+  <div class="contact-row">
+    <a href="mailto:ilke.cabral@gmail.com">ilke.cabral@gmail.com</a>
+    <a href="https://linkedin.com/in/ilke-cabral" target="_blank">linkedin.com/in/ilke-cabral</a>
+    <a href="https://github.com/ilkecabral" target="_blank">github.com/ilkecabral</a>
+    <a href="tel:+33741257986">+33 07 41 25 79 86</a>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="section" id="skills">
+  <div class="sec-title">SKILLS &amp; TOOLS</div>
+  <div class="skills-grid">
+    <div class="skill-cat">
+      <div class="skill-cat-title">// OFFENSIVE</div>
+      <div class="skill-item"><span class="skill-label">Burp Suite</span><div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div></div>
+      <div class="skill-item"><span class="skill-label">Metasploit</span><div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div></div>
+      <div class="skill-item"><span class="skill-label">Nmap</span><div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div></div>
+      <div class="skill-item"><span class="skill-label">Gobuster</span><div class="bar-bg"><div class="bar-fill" style="width:70%"></div></div></div>
+      <div class="skill-item"><span class="skill-label">Hydra</span><div class="bar-bg"><div class="bar-fill" style="width:65%"></div></div></div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-title">// DEFENSIVE</div>
+      <div class="skill-item"><span class="skill-label">Wazuh SIEM</span><div class="bar-bg"><div class="bar-fill" style="width:78%"></div></div></div>
+      <div class="skill-item"><span class="skill-label">Suricata IDS</span><div class="bar-bg"><div class="bar-fill" style="width:70%"></div></div></div>
+      <div class="skill-item"><span class="skill-label">pfSense</span><div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div></div>
+      <div class="skill-item"><span class="skill-label">Wireshark</span><div class="bar-bg"><div class="bar-fill" style="width:72%"></div></div></div>
+      <div class="skill-item"><span class="skill-label">SOC L1</span><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div></div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-title">// INFRASTRUCTURE</div>
+      <div class="skill-item"><span class="skill-label">Proxmox VE</span><div class="bar-bg"><div class="bar-fill" style="width:82%"></div></div></div>
+      <div class="skill-item"><span class="skill-label">Docker/LXC</span><div class="bar-bg"><div class="bar-fill" style="width:78%"></div></div></div>
+      <div class="skill-item"><span class="skill-label">Linux/Kali</span><div class="bar-bg"><div class="bar-fill" style="width:80%"></div></div></div>
+      <div class="skill-item"><span class="skill-label">TCP/IP/VLANs</span><div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div></div>
+      <div class="skill-item"><span class="skill-label">OSPF/RIP</span><div class="bar-bg"><div class="bar-fill" style="width:73%"></div></div></div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-title">// PROGRAMMING</div>
+      <div class="skill-item"><span class="skill-label">Python</span><div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div></div>
+      <div class="skill-item"><span class="skill-label">Bash</span><div class="bar-bg"><div class="bar-fill" style="width:70%"></div></div></div>
+      <div class="skill-item"><span class="skill-label">Java</span><div class="bar-bg"><div class="bar-fill" style="width:72%"></div></div></div>
+      <div class="skill-item"><span class="skill-label">GitHub</span><div class="bar-bg"><div class="bar-fill" style="width:78%"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="section" id="projects">
+  <div class="sec-title">PROJECTS &amp; LABS</div>
+
+  <div class="project-card">
+    <div class="project-header">
+      <div class="project-name">BUZZLAB — HOME LAB</div>
+      <span class="project-tag">ACTIVE · 2024–PRESENT</span>
+    </div>
+    <div class="project-desc">
+      Full home lab built on Proxmox VE running on bare-metal (i7, 16GB RAM). Hosts a Docker media stack (Jellyfin, Sonarr, Radarr, qBittorrent) and a Wazuh SIEM in isolated LXC containers. pfSense firewall with Suricata IDS for network security monitoring. Next: Metasploitable/DVWA target VM for live attack-to-detection practice.
+    </div>
+    <div class="tech-pills">
+      <span class="pill">Proxmox VE</span><span class="pill">pfSense</span><span class="pill">Suricata</span>
+      <span class="pill">Wazuh</span><span class="pill">Docker</span><span class="pill">LXC</span>
+      <span class="pill">Ubuntu</span><span class="pill">Python scanner</span>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header">
+      <div class="project-name">CISCO NETWORKING LABS</div>
+      <span class="project-tag">CCNA-LEVEL · PACKET TRACER</span>
+    </div>
+    <div class="project-desc">
+      CCNA-level Packet Tracer labs covering subnetting (VLSM, CIDR), RIP v2, OSPF (DR/BDR election, link-state), DHCP, VLANs, ACLs, NAT/PAT, and SSH. Full end-to-end topology designed from scratch. Repo on GitHub.
+    </div>
+    <div class="tech-pills">
+      <span class="pill">OSPF</span><span class="pill">RIP v2</span><span class="pill">VLANs</span>
+      <span class="pill">ACLs</span><span class="pill">NAT/PAT</span><span class="pill">DHCP</span>
+      <span class="pill">Subnetting</span><span class="pill">Packet Tracer</span>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header">
+      <div class="project-name">TRYHACKME — JR PENTEST PATH</div>
+      <span class="project-tag">COMPLETED · 30H+</span>
+    </div>
+    <div class="project-desc">
+      Completed the TryHackMe Jr Penetration Tester learning path (30h40). Covered web attacks (SQLi, XSS, IDOR), Linux &amp; Windows exploitation, privilege escalation, post-exploitation, Burp Suite, Metasploit, and Nmap methodology.
+    </div>
+    <div class="tech-pills">
+      <span class="pill">SQLi</span><span class="pill">XSS</span><span class="pill">Burp Suite</span>
+      <span class="pill">Metasploit</span><span class="pill">Nmap</span><span class="pill">PrivEsc</span>
+      <span class="pill">Post-exploitation</span>
+    </div>
+  </div>
+</div>
+
+<!-- CTF WRITEUPS -->
+<div class="section" id="ctf">
+  <div class="sec-title">CTF WRITEUPS</div>
+
+  <div class="ctf-card">
+    <div class="ctf-header">
+      <div class="ctf-name">TRYHACKME — JR PENETRATION TESTER</div>
+      <span class="ctf-status status-done">COMPLETED</span>
+    </div>
+    <div class="ctf-details">
+      30h40 learning path — web pentesting, exploitation, privilege escalation, post-exploitation. Certificate issued 20 March 2026. Covered 20+ rooms including: Nmap, Metasploit, Burp Suite, SQLi, XSS, Active Directory basics.
+    </div>
+  </div>
+
+  <div class="ctf-card">
+    <div class="ctf-header">
+      <div class="ctf-name">TRYHACKME — SOC LEVEL 1</div>
+      <span class="ctf-status status-prog">IN PROGRESS</span>
+    </div>
+    <div class="ctf-details">
+      Blue team learning path — SIEM analysis, log investigation, alert triage, threat intel. Complements BuzzLab Wazuh setup with hands-on detection practice.
+    </div>
+  </div>
+
+  <div class="ctf-card">
+    <div class="ctf-header">
+      <div class="ctf-name">BUZZLAB ATTACK SIMULATIONS</div>
+      <span class="ctf-status status-prog">PLANNED</span>
+    </div>
+    <div class="ctf-details">
+      Upcoming: deploy Metasploitable / DVWA as target LXC (ID: 102), attack from Kali Linux, observe alerts live in Wazuh dashboard, document findings. Will be published as writeups on GitHub.
+    </div>
+  </div>
+</div>
+
+<!-- CERTS -->
+<div class="section" id="certs">
+  <div class="sec-title">CERTIFICATIONS</div>
+
+  <div class="cert-card">
+    <div class="cert-info">
+      <div class="cert-name">THM — JR PENETRATION TESTER</div>
+      <div class="cert-org">TryHackMe · Certificate of Completion</div>
+    </div>
+    <div class="cert-date">
+      <div style="margin-bottom:4px">20 March 2026 · 30h40</div>
+      <span class="done">ISSUED</span>
+    </div>
+  </div>
+
+  <div class="cert-card">
+    <div class="cert-info">
+      <div class="cert-name">CCNA — CISCO CERTIFIED NETWORK ASSOCIATE</div>
+      <div class="cert-org">Cisco · Full coursework completed</div>
+    </div>
+    <div class="cert-date">
+      <div style="margin-bottom:4px">Exam pending</div>
+      <span class="pending">EXAM PENDING</span>
+    </div>
+  </div>
+
+  <div class="cert-card">
+    <div class="cert-info">
+      <div class="cert-name">M.SC. CYBERSECURITY</div>
+      <div class="cert-org">EPITA Paris · 2024–present</div>
+    </div>
+    <div class="cert-date">
+      <div style="margin-bottom:4px">2024–present</div>
+      <span class="pending">IN PROGRESS</span>
+    </div>
+  </div>
+
+  <div class="cert-card">
+    <div class="cert-info">
+      <div class="cert-name">THM — SOC LEVEL 1</div>
+      <div class="cert-org">TryHackMe · Learning path</div>
+    </div>
+    <div class="cert-date">
+      <div style="margin-bottom:4px">In progress</div>
+      <span class="pending">IN PROGRESS</span>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="section" id="contact">
+  <div class="sec-title">CONTACT</div>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <div class="contact-icon">@</div>
+      <div>
+        <div class="contact-label">EMAIL</div>
+        <div class="contact-value">ilke.cabral@gmail.com</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">in</div>
+      <div>
+        <div class="contact-label">LINKEDIN</div>
+        <div class="contact-value">linkedin.com/in/ilke-cabral</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">&lt;/&gt;</div>
+      <div>
+        <div class="contact-label">GITHUB</div>
+        <div class="contact-value">github.com/ilkecabral</div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">#</div>
+      <div>
+        <div class="contact-label">PHONE</div>
+        <div class="contact-value">+33 07 41 25 79 86</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">ILKE AUGUSTO CABRAL · EPITA PARIS · 2026 · root@buzzlab:~$ <span class="cursor"></span></div>
+</div>
